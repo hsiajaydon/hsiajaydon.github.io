@@ -329,6 +329,34 @@
       text-transform: uppercase;
     }
 
+    .dossier-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-left: 1px solid var(--rule);
+      padding-left: 0.85rem;
+    }
+
+    .dossier-cue-hatch {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        currentColor 0px,
+        currentColor 1.4px,
+        transparent 1.4px,
+        transparent 3.8px
+      );
+      clip-path: polygon(15% 0, 100% 0, 100% 85%);
+      opacity: 0.7;
+    }
+
     /* Filter Bar for Experience */
     .filter-group {
       display: flex;
@@ -730,13 +758,13 @@
 
     .edu-specs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       border: 1px solid var(--rule);
       background-color: var(--bg-elevated);
     }
 
     .edu-spec-cell {
-      padding: 0.75rem 1rem;
+      padding: 0.75rem 0.85rem;
       border-right: 1px solid var(--rule);
     }
 
@@ -836,22 +864,134 @@
       text-align: right;
     }
 
-    /* Print Stylesheet */
+    /* Print Stylesheet — Always force pure-white light mode & clean multi-page pagination */
     @media print {
-      .telemetry-bar, .filter-group {
+      html,
+      html[data-theme="paper"],
+      html[data-theme="carbon"] {
+        --bg: #FFFFFF !important;
+        --bg-elevated: #FFFFFF !important;
+        --bg-hover: #FFFFFF !important;
+        --ink: #141413 !important;
+        --ink-secondary: #3A3936 !important;
+        --ink-muted: #5C5A55 !important;
+        --rule: #CFCBC0 !important;
+        --rule-strong: #141413 !important;
+        --accent: #C83E2B !important;
+        --accent-soft: transparent !important;
+        --signal-ok: #1E5E45 !important;
+        color-scheme: light !important;
+        font-size: 13.5px;
+      }
+      .telemetry-bar, .filter-group, .dossier-cue, #dossierModal {
         display: none !important;
       }
       .frame {
-        border: none;
+        border: none !important;
+        max-width: 100% !important;
+        min-height: 0 !important;
       }
       body {
-        background: #fff;
-        color: #000;
+        background: #FFFFFF !important;
+        color: #141413 !important;
+      }
+      .hero-main {
+        padding: 1.5rem 1.25rem !important;
+      }
+      .ledger-cell {
+        padding: 0.95rem 1rem !important;
+      }
+      .section-bar {
+        padding: 0.7rem 1.25rem !important;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .exp-row {
+        grid-template-columns: 195px 1fr !important;
+      }
+      .exp-sidebar {
+        padding: 1.25rem 1rem !important;
+      }
+      .exp-content {
+        display: block !important;
+        padding: 1.25rem !important;
+      }
+      .log-item,
+      .log-item.interactive-card {
+        padding: 0 0 0.85rem 0 !important;
+        margin: 0 0 0.85rem 0 !important;
+      }
+      .log-item:last-child,
+      .log-item.interactive-card:last-child {
+        padding-bottom: 0 !important;
+        margin-bottom: 0 !important;
+      }
+      .project-grid {
+        grid-template-columns: 1fr 1fr !important;
+      }
+      .project-main,
+      .project-main.interactive-card,
+      .project-schematic {
+        padding: 1.25rem !important;
+      }
+      .arch-diagram {
+        padding: 0.85rem !important;
+        overflow: visible !important;
+      }
+      .arch-stage {
+        grid-template-columns: 88px 1fr !important;
+      }
+      .matrix-row {
+        grid-template-columns: 185px 1fr 80px !important;
+      }
+      .matrix-cat,
+      .matrix-items,
+      .matrix-count {
+        padding: 0.75rem 1rem !important;
+      }
+      .edu-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .edu-main {
+        flex-direction: row !important;
+        align-items: center !important;
+        border-right: none !important;
+        border-bottom: 1px solid var(--rule) !important;
+        padding: 1.15rem 1.25rem !important;
+      }
+      .edu-specs {
+        min-width: 280px;
+      }
+      .edu-courses {
+        grid-template-columns: 1fr 1fr !important;
+        padding: 1.15rem 1.25rem !important;
+        gap: 1.5rem !important;
+      }
+      .colophon {
+        padding: 1.15rem 1.25rem !important;
+        break-inside: avoid;
+      }
+      .interactive-card,
+      .interactive-card:hover,
+      .interactive-card:focus-visible {
+        background-color: #FFFFFF !important;
+        color: #141413 !important;
+      }
+      .interactive-card::before,
+      .interactive-card::after {
+        display: none !important;
+      }
+      .log-item.dimmed {
+        opacity: 1 !important;
+      }
+      .log-item, .arch-stage, .matrix-row, .ledger-cell, .role-node {
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
     }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 920px) {
+    /* Responsive Breakpoints (screen only so US Letter print width keeps desktop columns) */
+    @media screen and (max-width: 920px) {
       .telemetry-bar {
         grid-template-columns: 1fr auto;
       }
@@ -1312,6 +1452,7 @@
         <div class="section-heading">
           <span class="section-num">01</span>
           <h2 class="section-title">Experience &amp; Research</h2>
+          <span class="dossier-cue"><span class="dossier-cue-hatch" aria-hidden="true"></span>Select entry for dossier</span>
         </div>
         <div class="filter-group" role="group" aria-label="Filter experience by technical domain">
           <button class="filter-btn active" data-filter="all" type="button">ALL [8]</button>
@@ -1346,7 +1487,7 @@
             <div class="log-code">GLK-01</div>
             <div class="log-body">
               <p class="log-text">
-                <strong>Windows 10 ESU Lifecycle & Endpoint Remediation:</strong> Governed legacy Windows 10 OS lifecycle transitions. Audited endpoint assets using custom made tool to identify a concrete number of unpatched devices and segmenting active endpoints from dormant hardware using 100-day check-in thresholds. Remediated critical OS compliance gaps by deploying Year 2 ESU rollups via ConnectWise ScreenConnect, coordinating direct end-user device recoveries for unused hardware, and correcting stale asset status mismatches within ServiceNow.
+                <strong>Windows 10 ESU Lifecycle & Endpoint Remediation:</strong> Governed legacy Windows 10 OS lifecycle transitions. Audited endpoint assets using a custom-made tool to establish an authoritative baseline of unpatched devices and segment active endpoints from dormant hardware using 100-day check-in thresholds. Remediated critical OS compliance gaps by deploying Year 2 ESU rollups via ConnectWise ScreenConnect, coordinating direct end-user device recoveries for unused hardware, and correcting stale asset status mismatches within ServiceNow.
               </p>
               <div class="log-tags">
                 <span class="tech-tag">ConnectWise ScreenConnect</span>
@@ -1391,7 +1532,7 @@
             <div class="log-code">GLK-04</div>
             <div class="log-body">
               <p class="log-text">
-                <strong>Python SecOps Endpoint Reconnaissance:</strong> Programmed a Python SecOps reconnaissance utility that parses <strong>Microsoft Intune</strong> and <strong>Absolute</strong> endpoints to actively identify BitLocker encryption failures and stalled out-of-compliance devices.
+                <strong>Python SecOps Endpoint Reconnaissance:</strong> Programmed a Python SecOps reconnaissance utility that parses <strong>Microsoft Intune</strong> and <strong>Absolute</strong> endpoints to actively identify BitLocker encryption failures and stalled out-of-compliance devices—reducing the fleet's unencrypted baseline from <strong>~15% to ~3% (80% risk reduction)</strong>.
               </p>
               <div class="log-tags">
                 <span class="tech-tag">Python</span>
@@ -1489,6 +1630,7 @@
         <div class="section-heading">
           <span class="section-num">02</span>
           <h2 class="section-title">Projects</h2>
+          <span class="dossier-cue"><span class="dossier-cue-hatch" aria-hidden="true"></span>Select entry for dossier</span>
         </div>
         <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted);">ARCH-SPEC // MAR. 2026</span>
       </div>
@@ -1583,10 +1725,11 @@
             <span class="matrix-item">Vendor Evaluation (TPRM)</span>
             <span class="matrix-item">Vulnerability Analysis (CVE)</span>
             <span class="matrix-item">Nmap</span>
+            <span class="matrix-item">BitLocker</span>
             <span class="matrix-item">RSA Encryption</span>
             <span class="matrix-item">Principle of Least Privilege</span>
           </div>
-          <div class="matrix-count" role="cell">06 ITEMS</div>
+          <div class="matrix-count" role="cell">07 ITEMS</div>
         </div>
 
         <div class="matrix-row" role="row">
@@ -1607,6 +1750,7 @@
         <div class="matrix-row" role="row">
           <div class="matrix-cat" role="cell">Developer Tools</div>
           <div class="matrix-items" role="cell">
+            <span class="matrix-item">Git</span>
             <span class="matrix-item">GitHub</span>
             <span class="matrix-item">Vim</span>
             <span class="matrix-item">SSH</span>
@@ -1617,7 +1761,7 @@
             <span class="matrix-item">IntelliJ</span>
             <span class="matrix-item">Eclipse</span>
           </div>
-          <div class="matrix-count" role="cell">09 ITEMS</div>
+          <div class="matrix-count" role="cell">10 ITEMS</div>
         </div>
 
         <div class="matrix-row" role="row">
@@ -1651,35 +1795,39 @@
             <div class="exp-location" style="margin-top: 0.35rem;">Sep. 2024 – Expected Jun. 2028</div>
           </div>
 
-          <div class="edu-specs">
+          <div class="edu-specs" aria-label="Academic Specifications">
             <div class="edu-spec-cell">
               <div class="edu-spec-label">Cumulative GPA</div>
-              <div class="edu-spec-val">3.55 / 4.00</div>
+              <div class="edu-spec-val">3.52 / 4.00</div>
             </div>
             <div class="edu-spec-cell">
-              <div class="edu-spec-label">Standing</div>
-              <div class="edu-spec-val">B.S. Candidate</div>
+              <div class="edu-spec-label">Specialization</div>
+              <div class="edu-spec-val">Networked Systems</div>
             </div>
           </div>
         </div>
 
         <div class="edu-courses">
           <div>
-            <div class="course-col-title">Systems &amp; Software Engineering</div>
+            <div class="course-col-title">Computer Science &amp; Systems</div>
             <ul class="course-list">
-              <li><span>Computer Organization</span><span class="code">SYS</span></li>
-              <li><span>Software Engineering</span><span class="code">SWE</span></li>
-              <li><span>Software Requirements Engineering</span><span class="code">REQ</span></li>
-              <li><span>Python / C++ / Java</span><span class="code">CORE</span></li>
+              <li><span>Computer Networks</span><span class="code">CS 132</span></li>
+              <li><span>Computer Organization</span><span class="code">ICS 51</span></li>
+              <li><span>Data Structures &amp; Algorithms</span><span class="code">ICS 46</span></li>
+              <li><span>Machine Learning &amp; Data Mining</span><span class="code">CS 178</span></li>
+              <li><span>Software Engineering</span><span class="code">INF 43</span></li>
+              <li><span>Software Requirements Engineering</span><span class="code">INF 113</span></li>
             </ul>
           </div>
           <div>
-            <div class="course-col-title">Mathematical &amp; Logical Foundations</div>
+            <div class="course-col-title">Programming &amp; Mathematical Foundations</div>
             <ul class="course-list">
-              <li><span>Linear Algebra</span><span class="code">MATH</span></li>
-              <li><span>Discrete Mathematics</span><span class="code">MATH</span></li>
-              <li><span>Calculus II</span><span class="code">MATH</span></li>
-              <li><span>Boolean Logic &amp; Statistics</span><span class="code">STAT</span></li>
+              <li><span>Object-Oriented &amp; Systems Programming</span><span class="code">ICS 31–45J</span></li>
+              <li><span>Discrete Mathematics</span><span class="code">ICS 6D</span></li>
+              <li><span>Boolean Logic &amp; Discrete Structures</span><span class="code">ICS 6B</span></li>
+              <li><span>Probability &amp; Statistics for CS</span><span class="code">STATS 67</span></li>
+              <li><span>Linear Algebra</span><span class="code">MATH 3A</span></li>
+              <li><span>Calculus II</span><span class="code">MATH 2B</span></li>
             </ul>
           </div>
         </div>
@@ -1706,6 +1854,21 @@
       const next = current === 'paper' ? 'carbon' : 'paper';
       rootEl.setAttribute('data-theme', next);
       themeBtn.textContent = next === 'paper' ? 'SURFACE: PAPER' : 'SURFACE: CARBON';
+    });
+
+    // Force light theme during printing (both Print button and Ctrl+P), then restore
+    let prePrintTheme = null;
+    window.addEventListener('beforeprint', () => {
+      prePrintTheme = rootEl.getAttribute('data-theme');
+      if (prePrintTheme === 'carbon') {
+        rootEl.setAttribute('data-theme', 'paper');
+      }
+    });
+    window.addEventListener('afterprint', () => {
+      if (prePrintTheme === 'carbon') {
+        rootEl.setAttribute('data-theme', 'carbon');
+      }
+      prePrintTheme = null;
     });
 
     // Domain Filter for Operational Log
