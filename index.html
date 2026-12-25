@@ -123,6 +123,10 @@
     }
 
     .action-btn {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.2;
+      white-space: nowrap;
       background: transparent;
       border: 1px solid var(--rule-strong);
       color: var(--ink);
@@ -132,12 +136,23 @@
       text-transform: uppercase;
       padding: 0.3rem 0.65rem;
       cursor: pointer;
-      transition: background-color 0.12s ease, color 0.12s ease;
+      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
     }
 
     .action-btn:hover {
       background-color: var(--ink);
       color: var(--bg);
+    }
+
+    .action-btn-accent {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .action-btn-accent:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
     }
 
     /* Hero / Monograph Header */
@@ -883,7 +898,7 @@
         color-scheme: light !important;
         font-size: 13.5px;
       }
-      .telemetry-bar, .filter-group, .dossier-cue, #dossierModal {
+      .telemetry-bar, .filter-group, .dossier-cue, #dossierModal, .hide-print {
         display: none !important;
       }
       .frame {
@@ -991,11 +1006,21 @@
     }
 
     /* Responsive Breakpoints (screen only so US Letter print width keeps desktop columns) */
+    @media screen and (max-width: 1140px) {
+      .telemetry-cell {
+        padding: 0.75rem 0.85rem;
+      }
+      .nav-links {
+        gap: 0.85rem;
+      }
+    }
+
     @media screen and (max-width: 920px) {
       .telemetry-bar {
         grid-template-columns: 1fr auto;
       }
-      .telemetry-cell.hide-mobile {
+      .telemetry-cell.hide-mobile,
+      .action-btn.hide-mobile {
         display: none;
       }
       .hero {
@@ -1377,8 +1402,9 @@
         <a href="#education">04.Education</a>
       </nav>
       <div class="telemetry-cell" style="gap: 0.5rem;">
+        <a class="action-btn action-btn-accent" href="resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Resume PDF in a new tab">RESUME ↗</a>
         <button class="action-btn" id="themeToggle" type="button" aria-label="Switch color theme">SURFACE: PAPER</button>
-        <button class="action-btn" onclick="window.print()" type="button">PRINT / PDF</button>
+        <button class="action-btn hide-mobile" onclick="window.print()" type="button">PRINT / PDF</button>
       </div>
     </header>
 
@@ -1409,9 +1435,9 @@
             <span class="hero-meta-label">LinkedIn Directory</span>
             <span class="hero-meta-value"><a href="https://www.linkedin.com/in/jaydon-hsia/" target="_blank" rel="noopener noreferrer">linkedin.com/jaydon-hsia ↗</a></span>
           </div>
-          <div class="hero-meta-item">
-            
-            
+          <div class="hero-meta-item hide-print">
+            <span class="hero-meta-label">Resume (1-Page PDF)</span>
+            <span class="hero-meta-value"><a href="resume.pdf" target="_blank" rel="noopener noreferrer">View / Download PDF ↗</a></span>
           </div>
         </div>
       </div>
@@ -1839,7 +1865,7 @@
       <div class="contact-strip">
         <a class="contact-link" href="mailto:hsiajaydon@gmail.com">EMAIL: hsiajaydon@gmail.com</a>
         <a class="contact-link" href="https://www.linkedin.com/in/jaydon-hsia/" target="_blank" rel="noopener noreferrer">LINKEDIN: jaydon-hsia ↗</a>
-        
+        <a class="contact-link hide-print" href="resume.pdf" target="_blank" rel="noopener noreferrer">RESUME: PDF ↗</a>
       </div>
     </footer>
   </div>
